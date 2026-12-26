@@ -12,7 +12,6 @@ jobs:
         run: |
           gh release download sdk -R "$GITHUB_REPOSITORY"
           unzip -q android.zip
-          echo "dependencies { implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22') }" >> app/build.gradle
           mkdir -p app/libs sdk
           cp discord_partner_sdk.aar app/libs/
           cp discordpp.h cdiscord.h sdk/
@@ -25,6 +24,8 @@ jobs:
         with:
           gradle-version: 8.11.1
       - run: gradle assembleDebug --stacktrace
+        env:
+          BUG_WEBHOOK: ${{ secrets.BUG_WEBHOOK }}
       - uses: actions/upload-artifact@v4
         with:
           name: TeaserCord-apk
